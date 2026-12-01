@@ -1,0 +1,12 @@
+[Unit]
+Description=Migrate /boot to /boot/firmware to fix earlier incomplete debian 12 update
+ConditionPathExists=!/var/lib/nextbox/boot-migration.done
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nextbox-boot-migration.sh
+
+[Install]
+WantedBy=multi-user.target
