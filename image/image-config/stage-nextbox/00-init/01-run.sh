@@ -5,15 +5,12 @@
 #echo "${TIMEZONE_DEFAULT}" > "${ROOTFS_DIR}/etc/timezone"
 #rm "${ROOTFS_DIR}/etc/localtime"
 
-# modify /boot/cmdline.txt (kernel-cmdline) to use quirks (no UAS, strict usb-storage) for SATA-USB adapter
-sed -i -e 's/rootwait quiet/usb-storage.quirks=0x152d:0x1561:u,0x152d:0xa578:u,0x152d:0x0576:u,0x174c:55aa:u rootwait quiet/g' "${ROOTFS_DIR}/boot/cmdline.txt"
+# modify /boot/firmware/cmdline.txt (kernel-cmdline) to use quirks (no UAS, strict usb-storage) for SATA-USB adapter
+sed -i -e 's/rootwait quiet/usb-storage.quirks=0x152d:0x1561:u,0x152d:0xa578:u,0x152d:0x0576:u,0x174c:55aa:u rootwait quiet/g' "${ROOTFS_DIR}/boot/firmware/cmdline.txt"
 # [x] 152d:1561 => 'Sabrent' adapter using 'JMicron Chipset'
 # [x] 152d:a578 => 'Sabrent' adapter using 'JMicron Chipset' used since 2025
 # [x] 152d:0576 => 'Sabrent' adapter using 'JMicron Chipset' used since 2025
 # [x] 174c:55aa => 'Sabrent' adapter using 'ASMedia Chipset' used since 2025
-
-# modify /boot/config.txt to activate i2c
-sed -i -e 's/#dtparam=i2c_arm=on/dtparam=i2c_arm=on/g' "${ROOTFS_DIR}/boot/config.txt"
 
 # unattended upgrades configuration (1st apt.conf 'always' allow run, based on systemd-timers)
 install -m 644 ../files/50unattended-upgrades "${ROOTFS_DIR}/etc/apt/apt.conf.d/"
