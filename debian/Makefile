@@ -10,6 +10,12 @@ PKG=nextbox-unstable
 
 GIT_TAG=main
 
+# SIGN=0: build without gpg signing and skip the upload (e.g. make unstable SIGN=0)
+SIGN ?= 1
+ifeq ($(SIGN),0)
+SIGN_FLAGS=-us -uc
+endif
+
 
 DEB_PKG=$(PKG)_$(VERSION)_all.deb
 DEB_SRC=$(PKG)_$(VERSION)_source.changes
@@ -24,7 +30,7 @@ unstable:
 		-v $(shell pwd)/../app:/app \
 		-v $(shell pwd)/../daemon:/daemon \
 		-p 8080:80 \
-		$(IMAGE_NAME):stable make PKG=nextbox-unstable GIT_TAG=main main-target
+		$(IMAGE_NAME):stable make PKG=nextbox-unstable GIT_TAG=main SIGN=$(SIGN) main-target
 
 testing:
 	rm -rf nextbox-testing
@@ -36,7 +42,7 @@ testing:
 		-v $(shell pwd)/../app:/app \
 		-v $(shell pwd)/../daemon:/daemon \
 		-p 8080:80 \
-		$(IMAGE_NAME):stable make PKG=nextbox-testing GIT_TAG=main main-target
+		$(IMAGE_NAME):stable make PKG=nextbox-testing GIT_TAG=main SIGN=$(SIGN) main-target
 
 stable:
 	rm -rf nextbox
@@ -48,7 +54,7 @@ stable:
 		-v $(shell pwd)/../app:/app \
 		-v $(shell pwd)/../daemon:/daemon \
 		-p 8080:80 \
-		$(IMAGE_NAME):stable make PKG=nextbox GIT_TAG=main main-target
+		$(IMAGE_NAME):stable make PKG=nextbox GIT_TAG=main SIGN=$(SIGN) main-target
 
 
 clean:
@@ -144,13 +150,12 @@ dev-image: Dockerfile
 
 $(DEB_SRC): $(PKG)/app $(PKG)/nextbox_daemon $(PKG)/nextbox-compose $(PKG)/debian
 	cd $(PKG) && \
-		dpkg-buildpackage -S
+		dpkg-buildpackage -S $(SIGN_FLAGS)
 	#debsign -k CBF5C9FD2105C32B1E9CDC2C0303797FE98B51CD nextbox_$(VERSION)_source.changes
 
 $(DEB_PKG): $(DEB_SRC) $(PKG)/app/nextbox/js/nextbox-main.js $(PKG)/nextbox_daemon $(PKG)/debian/control $(PKG)/debian/rules $(PKG)/debian/dirs $(PKG)/debian/install $(PKG)/debian/source/options
-	# -us -uc for non signed build
 	cd $(PKG) && \
-		fakeroot dpkg-buildpackage -b 
+		fakeroot dpkg-buildpackage -b $(SIGN_FLAGS)
 
 deb-clean:
 	rm -f $(PKG)_$(VERSION)_all.*
@@ -162,7 +167,9 @@ deb-clean:
 
 deb-src: $(PKG)/app $(PKG)/nextbox_daemon $(PKG)/nextbox-compose $(PKG)/debian
 	make PKG=$(PKG) GIT_TAG=$(GIT_TAG) $(DEB_SRC)
+ifneq ($(SIGN),0)
 	make PKG=$(PKG) GIT_TAG=$(GIT_TAG) upload
+endif
 
 deb:
 	make PKG=$(PKG) GIT_TAG=$(GIT_TAG) $(DEB_PKG)
