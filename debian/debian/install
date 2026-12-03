@@ -13,4 +13,5 @@ scripts/nextbox-stop-compose.sh /usr/bin
 scripts/nextbox-desec-hook.sh /usr/bin
 scripts/nextbox-update-debian.sh /usr/bin
 scripts/nextbox-soft-reset.sh /usr/bin
+scripts/nextbox-boot-migration.sh /usr/bin
 templates/* /usr/lib/nextbox-templates

@@ -20,8 +20,16 @@ class SystemFiles:
         "ddclient": "/etc/default/ddclient",
         "nextbox-updater": "/etc/default/nextbox-updater",
         "php.load": "/srv/apache2/mods-available/php.load",
-        "cmdline.txt": "/boot/cmdline.txt"
     }
+    version_file = Path("/etc/debian_version")
+    with version_file.open() as fd:
+        version = fd.read().split(".")[0]
+
+    # cmdline.txt was moved to a different location with debian 12
+    if version == "12":
+        system_files_map["cmdline.txt"] = "/boot/firmware/cmdline.txt"
+    else:
+        system_files_map["cmdline.txt"] = "/boot/cmdline.txt"
 
     def __init__(self, template_dir, log_obj):
         p = Path(template_dir) 

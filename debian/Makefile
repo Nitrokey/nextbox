@@ -74,6 +74,7 @@ $(PKG)/debian: debian
 	cp repos/daemon/services/nextbox.reverse-tunnel.service $(PKG)/debian/$(PKG).reverse-tunnel.service
 	cp repos/daemon/services/nextbox.nextbox-factory-reset.service $(PKG)/debian/$(PKG).nextbox-factory-reset.service
 	cp repos/daemon/services/nextbox.nextbox-updater.service $(PKG)/debian/$(PKG).nextbox-updater.service
+	cp repos/daemon/services/nextbox.nextbox-boot-migration.service $(PKG)/debian/$(PKG).nextbox-boot-migration.service
 
 
 $(PKG)/app: repos/app/nextbox/js/nextbox-main.js
