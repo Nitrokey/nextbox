@@ -1,6 +1,5 @@
 #!/bin/bash -e
 
-
 #### what default timezone should we set ???
 #echo "${TIMEZONE_DEFAULT}" > "${ROOTFS_DIR}/etc/timezone"
 #rm "${ROOTFS_DIR}/etc/localtime"
@@ -41,6 +40,10 @@ mkdir -p "${ROOTFS_DIR}/usr/lib/nextbox-compose/"
 #install -m 644 ../files/docker-images.tar "${ROOTFS_DIR}/usr/lib/nextbox-compose/"
 
 on_chroot << EOF
+# this whole build process is broken beyond repair
+# if you can't beat them, join them
+rm /etc/resolv.conf
+echo 'nameserver 1.1.1.1' | tee /etc/resolv.conf
 
 # done by install above, (isn't this bad and overwrites stuff we set before ???)
 systemctl enable unattended-upgrades
@@ -56,7 +59,7 @@ echo "/srv/varcache		/var/cache		none	defaults,bind		0	0" >> /etc/fstab
 export DEBIAN_FRONTEND=noninteractive
 export NEEDRESTART_MODE=a
 
-apt-get install -y ddclient
+apt-get install -y ddclient systemd-resolved
 
 # add ppa:nitrokey/nextbox repository
 echo "deb http://ppa.launchpad.net/nitrokey/nextbox/ubuntu focal main" > /etc/apt/sources.list.d/nitrokey-nextbox.list
@@ -70,5 +73,9 @@ apt-get -y update
 apt-get -y install nextbox
 
 apt-get -y clean
+
+# restore the stupid resolv.conf hack
+rm /etc/resolv.conf
+ln -s ../run/systemd/resolve/stub-resolv.conf /etc/resolve.conf
 
 EOF
