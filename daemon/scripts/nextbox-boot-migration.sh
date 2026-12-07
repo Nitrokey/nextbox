@@ -1,6 +1,6 @@
 #!/bin/bash
 # Migrate /boot to /boot/firmware and switch from raspberrypi-kernel to linux-image-rpi-v8
-# This fixed debian updates done with the update script, that did not account for this berfore
+# This fixes updates done with a previous version of the debian update script that did not account for this before
 
 set -eo pipefail
 exec >> /var/log/nextbox-boot-migration.log 2>&1
