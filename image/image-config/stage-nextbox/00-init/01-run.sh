@@ -76,6 +76,6 @@ apt-get -y clean
 
 # restore the stupid resolv.conf hack
 rm /etc/resolv.conf
-ln -s ../run/systemd/resolve/stub-resolv.conf /etc/resolve.conf
+ln -s ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
 EOF
