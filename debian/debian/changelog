@@ -1,3 +1,14 @@
+%%PKG%% (1.26.23-1) focal; urgency=low
+
+  * fix: typos in boot migration and stage-nextbox
+  * fix: replace resolv.conf inside chroot install part of stage-nextbox
+  * fix: udpate cmdline.txt path for debian 12 in pi-gen image generation
+  * fix: use debian version specific cmdline.txt path in nextbox-daemon
+  * fix: add nextbox-boot-migration script and service
+  * feat: update-debian script rework with kernel/boot partition update
+
+ -- Markus Meissner (Debian) <coder@safemailbox.de>  Mon, 07 Dec 2026 13:03:23 +0100
+
 %%PKG%% (1.26.22-1) focal; urgency=low
 
   * NC 33.0.11@sha256:514adc7768440c3331482a11665e590448916efce77716224dc288d5a4b1cbb1
